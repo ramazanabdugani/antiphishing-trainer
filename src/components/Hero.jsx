@@ -1,4 +1,4 @@
-export default function Hero({ total }) {
+export default function Hero({ total, onGo }) {
   const stats = [[String(total).padStart(2, '0'), 'сценариев'], ['06', 'каналов атак'], ['03', 'уровня сложности']]
   return (
     <section className="hero">
@@ -7,7 +7,7 @@ export default function Hero({ total }) {
           <p className="lab">● Интерактивная лаборатория</p>
           <h1>Распознай <em>фишинг.</em> <span>До клика.</span></h1>
           <p className="lead">Разбирайте письма, SMS и чаты, замечайте уловки и проверяйте себя в безопасной среде.</p>
-          <a className="btn" href="#trainer">К тренировке</a> <a className="btn ghost" href="#tips">Памятка</a>
+          <button className="btn" onClick={() => onGo('trainer')}>К тренировке</button> <button className="btn ghost" onClick={() => onGo('learn')}>Обучение</button>
         </div>
         <div className="scan" aria-hidden="true">
           <div className="scanbar lab">scanner / sandbox</div>
