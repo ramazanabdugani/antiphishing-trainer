@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 // Для Netlify замените на '/'.
 export default defineConfig({
   plugins: [react()],
-  base: '/antiphishing-trainer/',
+  base: '/fishing/',
 })
