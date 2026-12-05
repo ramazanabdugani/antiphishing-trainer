@@ -27,15 +27,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build
-        run: |
-          set +e
-          npm run build 2>&1 | tee build.log
-          code=${PIPESTATUS[0]}
-          if [ $code -ne 0 ]; then
-            sed 's/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' build.log | while read -r line; do echo "::error::$line"; done
-          fi
-          exit $code
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
